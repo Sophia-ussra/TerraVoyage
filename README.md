@@ -1,316 +1,174 @@
+# 🌍 TerraVoyage
+
+### Full-Stack Travel Reservation Platform
+
+\<p align="center">
+&#x20; \<strong>Discover the world. Plan your journey. Manage your reservations.\</strong>
+\</p>
+
+\<p align="center">   A full-stack travel platform built to make destination discovery and reservation management simple, intuitive, and secure. \</p>
+
+\<p align="center">   \<img src="[https://img.shields.io/badge/Project-Full--Stack-0D9488?style=for-the-badge](https://img.shields.io/badge/Project-Full--Stack-0D9488?style=for-the-badge)" alt="Full Stack">   \<img src="[https://img.shields.io/badge/Status-Functional-16A34A?style=for-the-badge](https://img.shields.io/badge/Status-Functional-16A34A?style=for-the-badge)" alt="Functional">   \<img src="[https://img.shields.io/badge/Database-PostgreSQL-4169E1?style=for-the-badge](https://img.shields.io/badge/Database-PostgreSQL-4169E1?style=for-the-badge)" alt="PostgreSQL">   \<img src="[https://img.shields.io/badge/License-MIT-yellow?style=for-the-badge](https://img.shields.io/badge/License-MIT-yellow?style=for-the-badge)" alt="License"> \</p>
+
+---
+
+## 📖 Overview
+
+**TerraVoyage** is a full-stack web application designed to simplify travel discovery and reservation management.
+
+The platform provides an interactive experience for travelers while offering administrators a dedicated dashboard to manage destinations, users, reservations, reviews, and customer support.
 
+Built with modern web technologies, TerraVoyage combines a responsive frontend, a RESTful backend API, and a PostgreSQL database.
+
+## ✨ Key Features
 
-*# TerraVoyage 🌍*
+### 👤 User Experience
 
+- User registration and login.
+- Secure authentication using JWT.
+- Browse and explore travel destinations.
+- Create and manage reservations.
+- Track reservation statuses.
+- Add and manage favorite destinations.
+- Submit reviews and ratings.
+- Personal user dashboard.
+- Contact customer support.
 
+### 🛠️ Administration
 
-*### Full-Stack Travel Reservation Platform*
+- Dedicated administration dashboard.
+- Manage users and destinations.
+- Monitor and manage reservations.
+- Update reservation statuses.
+- Review and manage customer feedback.
+- Handle support messages.
 
+### 🔐 Security & Reliability
 
+- Password hashing with bcryptjs.
+- JWT-based authentication.
+- Protected administrative routes.
+- Security headers.
+- CORS configuration.
+- API rate limiting.
+- Environment-based configuration for sensitive credentials.
 
-*TerraVoyage is a full-stack web application designed to simplify travel discovery and reservation management. It provides users with an interactive travel experience and administrators with tools to manage the platform.*
+## 🧰 Technology Stack
 
+| Layer             | Technologies                    |
+| ----------------- | ------------------------------- |
+| Frontend          | HTML5, CSS3, JavaScript         |
+| Backend           | Node.js, Express.js             |
+| Database          | PostgreSQL                      |
+| ORM               | Prisma                          |
+| Authentication    | JWT, bcryptjs                   |
+| Email Service     | Nodemailer, Brevo SMTP          |
+| Development Tools | Git, GitHub, Visual Studio Code |
 
+## 🏗️ Architecture & Project Structure
 
-*## ✨ Features*
+```text
+TerraVoyage/
+│
+├── backend/
+│   ├── config/
+│   ├── middleware/
+│   ├── routes/
+│   ├── mailer.js
+│   └── server.js
+│
+├── frontend/
+│   ├── css/
+│   ├── js/
+│   ├── images/
+│   └── HTML pages
+│
+├── prisma/
+│   └── schema.prisma
+│
+├── package.json
+├── package-lock.json
+├── prisma7.config.ts
+├── .gitignore
+└── README.md
+```
 
+## ⚙️ Getting Started
 
+Follow these steps to run TerraVoyage locally.
 
-*- User registration and authentication.*
+### 1. Clone the repository
 
-*- Secure password hashing and JWT-based authentication.*
+```bash
+git clone https://github.com/Sophia-ussra/TerraVoyage.git
+cd TerraVoyage
+```
 
-*- Travel destination browsing.*
+### 2. Install dependencies
 
-*- Reservation creation and management.*
+```bash
+npm install
+```
 
-*- Reservation status tracking.*
+### 3. Configure environment variables
 
-*- User favorites management.*
+Create a `.env` file in the project root and configure the environment variables required by the backend.
 
-*- Reviews and ratings.*
+These include:
 
-*- User dashboard.*
+- PostgreSQL database connection.
+- JWT secret key.
+- Brevo SMTP credentials.
 
-*- Administration dashboard.*
+> **Important:** Never share or commit your `.env` file or sensitive credentials.
 
-*- User and destination management.*
+### 4. Configure the database
 
-*- Customer support messaging.*
+- Install and start PostgreSQL.
+- Create a database named `terravoyage`.
+- Configure the database connection string.
+- Ensure the Prisma schema and database are synchronized.
 
-*- Secure API with middleware and rate limiting.*
+### 5. Start the backend
 
+Development mode:
 
+```bash
+npm run dev
+```
 
-*## 🛠️ Technologies*
+Production mode:
 
+```bash
+npm start
+```
 
+### 6. Access the application
 
-*\*\*Frontend\*\**
+| Service          | URL                                |
+| ---------------- | ---------------------------------- |
+| Backend API      | `http://localhost:5000`            |
+| API Health Check | `http://localhost:5000/api/health` |
 
-*- HTML5*
+To access the frontend, open `frontend/index.html` using a local development server.
 
-*- CSS3*
+## 📌 Project Status
 
-*- JavaScript*
+**Current status: Functional local development version.**
 
+TerraVoyage has been tested locally with PostgreSQL. The application is available as a source-code repository on GitHub and has not yet been deployed as a public live application.
 
+## 👩‍💻 Author
 
-*\*\*Backend\*\**
+**Youssra EL ORCH**
 
-*- Node.js*
+Computer Science Student | Full-Stack Development
 
-*- Express.js*
+GitHub: [@Sophia-ussra](https://github.com/Sophia-ussra)
 
-*- PostgreSQL*
+---
 
-*- Prisma*
-
-*- JWT*
-
-*- bcryptjs*
-
-*- Nodemailer*
-
-
-
-*\*\*Tools\*\**
-
-*- Git \& GitHub*
-
-*- Visual Studio Code*
-
-*- Brevo SMTP*
-
-
-
-*## 🏗️ Project Structure*
-
-
-
-*```text*
-
-*TerraVoyage/*
-
-*│*
-
-*├── backend/*
-
-*│   ├── config/*
-
-*│   ├── middleware/*
-
-*│   ├── routes/*
-
-*│   ├── mailer.js*
-
-*│   └── server.js*
-
-*│*
-
-*├── frontend/*
-
-*│   ├── css/*
-
-*│   ├── js/*
-
-*│   ├── images/*
-
-*│   └── HTML pages*
-
-*│*
-
-*├── prisma/*
-
-*│   └── schema.prisma*
-
-*│*
-
-*├── package.json*
-
-*├── package-lock.json*
-
-*├── prisma7.config.ts*
-
-*├── .gitignore*
-
-*└── README.md*
-
-*```*
-
-
-
-*## ⚙️ Installation*
-
-
-
-*### 1. Clone the repository*
-
-
-
-*```bash*
-
-*git clone https://github.com/YOUR-USERNAME/TerraVoyage.git*
-
-*cd TerraVoyage*
-
-*```*
-
-
-
-*### 2. Install dependencies*
-
-
-
-*```bash*
-
-*npm install*
-
-*```*
-
-
-
-*### 3. Configure environment variables*
-
-
-
-*Create a `.env` file in the project root.*
-
-
-
-*Configure your PostgreSQL connection, JWT secret and Brevo SMTP credentials using the variable names expected by the backend.*
-
-
-
-*Never commit your `.env` file.*
-
-
-
-*### 4. Configure PostgreSQL*
-
-
-
-*Create the `terravoyage` database and configure its connection credentials.*
-
-
-
-*Ensure the required database tables are available.*
-
-
-
-*### 5. Start the backend*
-
-
-
-*Development:*
-
-
-
-*```bash*
-
-*npm run dev*
-
-*```*
-
-
-
-*Production mode:*
-
-
-
-*```bash*
-
-*npm start*
-
-*```*
-
-
-
-*### 6. Access the application*
-
-
-
-*Backend API:*
-
-
-
-*```text*
-
-*http://localhost:5000*
-
-*```*
-
-
-
-*Health check:*
-
-
-
-*```text*
-
-*http://localhost:5000/api/health*
-
-*```*
-
-
-
-*Frontend:*
-
-
-
-*Open `frontend/index.html` using a local development server.*
-
-
-
-*## 🔐 Security*
-
-
-
-*- Environment variables for sensitive configuration.*
-
-*- Password hashing with bcryptjs.*
-
-*- JWT authentication.*
-
-*- Security headers.*
-
-*- CORS configuration.*
-
-*- API rate limiting.*
-
-*- Protected administrative routes.*
-
-
-
-*## 📌 Project Status*
-
-
-
-*Functional local development version.*
-
-
-
-*The application has been tested locally with PostgreSQL.*
-
-
-
-*## 👩‍💻 Author*
-
-
-
-*\*\*Youssra EL ORCH\*\**
-
-
-
-*Computer Science Student | Full-Stack Development*
-
-
-
-*---*
-
-
-
-*\*TerraVoyage — Discover the world, one journey at a time.\**
-
-
-
+\<p align="center">
+&#x20; \<strong>🌍 TerraVoyage\</strong>\<br>
+&#x20; \<em>Discover the world, one journey at a time.\</em>
+\</p>
