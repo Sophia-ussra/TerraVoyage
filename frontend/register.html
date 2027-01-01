@@ -1,0 +1,1005 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Créez votre compte TerraVoyage et préparez vos prochaines aventures.">
+    <title>Créer un compte | TerraVoyage</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500;600&display=swap"
+        rel="stylesheet">
+
+    <style>
+        :root {
+            --ink: #06201a;
+            --emerald-deep: #0a2f27;
+            --emerald: #0f4a3c;
+            --emerald-soft: #1a6a57;
+
+            --gold: #c8a96a;
+            --gold-light: #e8d6a8;
+            --gold-dark: #9c7d44;
+
+            --ivory: #faf7f0;
+            --paper: #fffdf8;
+
+            --text: #1f2f2a;
+            --muted: #7d867f;
+            --border: #e6dcc7;
+
+            --danger: #b3342a;
+
+            --serif: "Cormorant Garamond", "Playfair Display", Georgia, serif;
+            --sans: "Jost", "Segoe UI", Arial, sans-serif;
+
+            --shadow: 0 24px 60px -28px rgba(6, 32, 26, .4);
+            --ease: cubic-bezier(.22, .61, .36, 1);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        [hidden] {
+            display: none !important;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            font-family: var(--sans);
+            background: var(--ivory);
+            color: var(--text);
+            line-height: 1.7;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        ::selection {
+            background: var(--gold);
+            color: var(--ink);
+        }
+
+        a {
+            color: inherit;
+        }
+
+        button,
+        input {
+            font: inherit;
+        }
+
+        :focus-visible {
+            outline: 2px solid var(--gold-dark);
+            outline-offset: 3px;
+        }
+
+        .container {
+            width: min(1200px, 90%);
+            margin: 0 auto;
+        }
+
+        /* ================= HEADER ================= */
+
+        .site-header {
+            background: rgba(6, 32, 26, .97);
+            border-bottom: 1px solid rgba(200, 169, 106, .25);
+        }
+
+        .navbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            padding: 18px 0;
+        }
+
+        .logo {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            color: white;
+            font-family: var(--serif);
+            font-size: 28px;
+            font-weight: 500;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            text-decoration: none;
+        }
+
+        .logo-icon {
+            color: var(--gold);
+            font-size: 13px;
+        }
+
+        .logo-accent {
+            color: var(--gold-light);
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 24px;
+        }
+
+        .nav-actions a:not(.btn) {
+            color: #d9e3dd;
+            font-size: 12px;
+            font-weight: 500;
+            letter-spacing: 2.2px;
+            text-transform: uppercase;
+            text-decoration: none;
+            transition: color .3s var(--ease);
+        }
+
+        .nav-actions a:not(.btn):hover {
+            color: var(--gold-light);
+        }
+
+        .nav-text {
+            color: #a9bab1;
+            font-size: 13px;
+        }
+
+        /* ================= BOUTONS ================= */
+
+        .btn {
+            position: relative;
+            isolation: isolate;
+            overflow: hidden;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            padding: 17px 28px;
+            border: 1px solid var(--gold);
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            text-decoration: none;
+            cursor: pointer;
+            transition: color .4s var(--ease), border-color .4s var(--ease), transform .4s var(--ease), box-shadow .4s var(--ease);
+        }
+
+        .btn::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            z-index: -1;
+            transform: translateY(101%);
+            transition: transform .5s var(--ease);
+        }
+
+        .btn:hover:not(:disabled)::before {
+            transform: translateY(0);
+        }
+
+        .btn:hover:not(:disabled) {
+            transform: translateY(-2px);
+        }
+
+        .btn:disabled {
+            opacity: .6;
+            cursor: not-allowed;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--emerald-deep), var(--ink));
+            color: var(--gold-light);
+            box-shadow: 0 14px 30px -12px rgba(6, 32, 26, .55);
+        }
+
+        .btn-primary::before {
+            background: linear-gradient(135deg, var(--gold-light), var(--gold));
+        }
+
+        .btn-primary:hover:not(:disabled) {
+            color: var(--ink);
+            box-shadow: 0 20px 36px -14px rgba(156, 125, 68, .6);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border-color: var(--border);
+            color: var(--emerald);
+        }
+
+        .btn-outline::before {
+            background: rgba(200, 169, 106, .16);
+        }
+
+        .btn-outline:hover:not(:disabled) {
+            border-color: var(--gold-dark);
+            color: var(--gold-dark);
+        }
+
+        .site-header .btn-outline {
+            padding: 11px 20px;
+            border-color: var(--gold);
+            color: var(--gold-light);
+            font-size: 11px;
+            letter-spacing: 2.2px;
+        }
+
+        .site-header .btn-outline::before {
+            background: linear-gradient(135deg, var(--gold-light), var(--gold));
+        }
+
+        .site-header .btn-outline:hover:not(:disabled) {
+            color: var(--ink);
+        }
+
+        .btn-full {
+            width: 100%;
+        }
+
+        /* ================= MISE EN PAGE ================= */
+
+        .auth-container {
+            flex: 1;
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        }
+
+        .auth-visual {
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: flex-end;
+            min-height: 660px;
+            padding: 70px 60px;
+            color: white;
+            background: linear-gradient(160deg, var(--emerald), var(--ink));
+            background-size: cover;
+            background-position: center;
+        }
+
+        .login-page .auth-visual {
+            background-image: url("images/Maroc2.jpg"), linear-gradient(160deg, var(--emerald), var(--ink));
+        }
+
+        .register-page .auth-visual {
+            background-image: url("images/istunbul.jpg"), linear-gradient(160deg, var(--emerald), var(--ink));
+        }
+
+        .auth-visual-overlay {
+            position: absolute;
+            inset: 0;
+            background:
+                radial-gradient(circle at 100% 0%, rgba(200, 169, 106, .22), transparent 45%),
+                linear-gradient(180deg, rgba(6, 32, 26, .35) 0%, rgba(6, 32, 26, .93) 100%);
+        }
+
+        .auth-visual::before {
+            content: "";
+            position: absolute;
+            inset: 18px;
+            z-index: 1;
+            border: 1px solid rgba(200, 169, 106, .35);
+            pointer-events: none;
+        }
+
+        .auth-visual-content {
+            position: relative;
+            z-index: 2;
+            max-width: 470px;
+            animation: rise .9s var(--ease) both;
+        }
+
+        .eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 14px;
+            margin-bottom: 20px;
+            color: var(--gold);
+            font-size: 11px;
+            font-weight: 500;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+        }
+
+        .eyebrow::before {
+            content: "";
+            flex: 0 0 auto;
+            width: 34px;
+            height: 1px;
+            background: var(--gold);
+        }
+
+        .auth-visual h1 {
+            margin-bottom: 18px;
+            font-family: var(--serif);
+            font-size: clamp(40px, 4.6vw, 66px);
+            font-weight: 400;
+            line-height: 1.05;
+        }
+
+        .auth-visual p {
+            margin-bottom: 30px;
+            color: #d2e0d9;
+            font-size: 16px;
+            font-weight: 300;
+        }
+
+        .auth-benefit {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin-bottom: 14px;
+            color: #e6eee9;
+            font-size: 14px;
+            font-weight: 300;
+        }
+
+        .benefit-icon {
+            flex: 0 0 auto;
+            display: grid;
+            place-items: center;
+            width: 38px;
+            height: 38px;
+            border: 1px solid var(--gold);
+            border-radius: 50%;
+            color: var(--gold-light);
+            font-size: 14px;
+        }
+
+        .auth-form-section {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 60px 6%;
+            background:
+                radial-gradient(circle at 100% 0%, rgba(200, 169, 106, .12), transparent 40%),
+                var(--ivory);
+        }
+
+        .auth-form-wrapper {
+            width: 100%;
+            max-width: 540px;
+            animation: rise .9s .1s var(--ease) both;
+        }
+
+        .back-home {
+            display: inline-block;
+            margin-bottom: 34px;
+            padding-bottom: 3px;
+            border-bottom: 1px solid transparent;
+            color: var(--emerald);
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 2.2px;
+            text-transform: uppercase;
+            text-decoration: none;
+            transition: color .3s var(--ease), border-color .3s var(--ease);
+        }
+
+        .back-home:hover {
+            color: var(--gold-dark);
+            border-color: var(--gold);
+        }
+
+        .auth-heading {
+            margin-bottom: 32px;
+        }
+
+        .form-kicker {
+            display: inline-flex;
+            align-items: center;
+            gap: 14px;
+            margin-bottom: 10px;
+            color: var(--gold-dark);
+            font-size: 10px;
+            font-weight: 600;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+        }
+
+        .form-kicker::before {
+            content: "";
+            flex: 0 0 auto;
+            width: 28px;
+            height: 1px;
+            background: var(--gold);
+        }
+
+        .auth-heading h2,
+        .verification-section h2 {
+            margin-bottom: 8px;
+            color: var(--emerald-deep);
+            font-family: var(--serif);
+            font-size: clamp(38px, 4vw, 54px);
+            font-weight: 500;
+            line-height: 1.08;
+        }
+
+        .auth-heading p {
+            color: var(--muted);
+            font-size: 15px;
+            font-weight: 300;
+        }
+
+        /* ================= FORMULAIRES ================= */
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0 18px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            min-width: 0;
+            margin-bottom: 22px;
+        }
+
+        .form-group label {
+            color: var(--emerald);
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .optional {
+            color: var(--muted);
+            font-weight: 300;
+            letter-spacing: 0;
+            text-transform: none;
+        }
+
+        .form-group input {
+            width: 100%;
+            min-height: 52px;
+            padding: 13px 16px;
+            border: 1px solid var(--border);
+            border-bottom-color: #cdbf9f;
+            border-radius: 2px;
+            background: rgba(255, 255, 255, .75);
+            color: var(--text);
+            font-size: 15px;
+            transition: border-color .3s var(--ease), box-shadow .3s var(--ease), background .3s var(--ease);
+        }
+
+        .form-group input:hover {
+            border-color: var(--gold);
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: var(--gold-dark);
+            background: white;
+            box-shadow: 0 0 0 4px rgba(200, 169, 106, .18);
+        }
+
+        .form-group input::placeholder {
+            color: #aaa595;
+            font-weight: 300;
+        }
+
+        .password-wrapper {
+            position: relative;
+        }
+
+        .password-wrapper input {
+            padding-right: 104px;
+        }
+
+        .toggle-password {
+            position: absolute;
+            top: 50%;
+            right: 6px;
+            transform: translateY(-50%);
+            padding: 9px 12px;
+            border: 0;
+            background: transparent;
+            color: var(--gold-dark);
+            font-size: 10px;
+            font-weight: 600;
+            letter-spacing: 1.8px;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: color .3s var(--ease);
+        }
+
+        .toggle-password:hover {
+            color: var(--emerald);
+        }
+
+        .input-hint {
+            color: var(--muted);
+            font-size: 11px;
+        }
+
+        .form-check {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            margin: 4px 0 28px;
+        }
+
+        .form-check input {
+            flex: 0 0 auto;
+            width: 18px;
+            height: 18px;
+            margin-top: 4px;
+            accent-color: var(--emerald);
+            cursor: pointer;
+        }
+
+        .form-check label {
+            color: #5d6e67;
+            font-size: 13px;
+            font-weight: 300;
+            cursor: pointer;
+        }
+
+        .form-options {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin: 0 0 28px;
+        }
+
+        .remember {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: #5d6e67;
+            font-size: 13px;
+            font-weight: 300;
+            cursor: pointer;
+        }
+
+        .remember input {
+            width: 18px;
+            height: 18px;
+            accent-color: var(--emerald);
+            cursor: pointer;
+        }
+
+        .form-options a,
+        .bottom-text a,
+        .auth-switch a {
+            color: var(--emerald);
+            font-weight: 600;
+            text-decoration: none;
+            border-bottom: 1px solid var(--gold);
+            transition: color .3s var(--ease);
+        }
+
+        .form-options a {
+            font-size: 13px;
+        }
+
+        .form-options a:hover,
+        .bottom-text a:hover,
+        .auth-switch a:hover {
+            color: var(--gold-dark);
+        }
+
+        /* ================= MESSAGES ================= */
+
+        .form-message,
+        .message {
+            margin-top: 18px;
+            padding: 13px 16px;
+            border-left: 3px solid var(--gold);
+            background: #f6f0df;
+            color: var(--emerald-deep);
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .form-message:empty {
+            display: none;
+        }
+
+        small.form-message {
+            display: block;
+            margin-top: 2px;
+            padding: 8px 12px;
+            font-size: 12px;
+        }
+
+        small.form-message:empty {
+            display: none;
+        }
+
+        /* Le message de connexion est affiché par le script */
+        .message {
+            display: none;
+        }
+
+        .message.show {
+            display: block;
+        }
+
+        .form-message.error,
+        .message.error {
+            border-left-color: var(--danger);
+            background: #fcf1ee;
+            color: #8f241b;
+        }
+
+        .form-message.success,
+        .message.success {
+            border-left-color: #2e9e6b;
+            background: #e4f2ea;
+            color: #14573f;
+        }
+
+        .form-message.info,
+        .message.info {
+            border-left-color: var(--gold);
+            background: #f6f0df;
+            color: var(--emerald-deep);
+        }
+
+        /* ================= VÉRIFICATION E-MAIL ================= */
+
+        .verification-section {
+            text-align: center;
+        }
+
+        .verification-icon {
+            display: grid;
+            place-items: center;
+            width: 84px;
+            height: 84px;
+            margin: 0 auto 22px;
+            border: 1px solid var(--gold);
+            border-radius: 50%;
+            box-shadow: 0 0 0 12px rgba(200, 169, 106, .09);
+            color: var(--gold-dark);
+            font-size: 32px;
+        }
+
+        .verification-description {
+            margin-bottom: 4px;
+            color: var(--muted);
+            font-size: 15px;
+            font-weight: 300;
+        }
+
+        .verification-email {
+            display: block;
+            margin-bottom: 30px;
+            color: var(--emerald-deep);
+            font-family: var(--serif);
+            font-size: 26px;
+            font-weight: 600;
+            overflow-wrap: anywhere;
+        }
+
+        .verification-section .form-group {
+            text-align: left;
+        }
+
+        .verification-code-input {
+            text-align: center;
+            font-family: var(--serif);
+            font-size: 38px !important;
+            font-weight: 600;
+            letter-spacing: 14px;
+            text-indent: 14px;
+        }
+
+        .verification-section .btn-outline {
+            margin-top: 14px;
+        }
+
+        /* ================= BAS DE PAGE ================= */
+
+        .bottom-text,
+        .auth-switch {
+            margin-top: 30px;
+            color: var(--muted);
+            font-size: 14px;
+            line-height: 2;
+            text-align: center;
+        }
+
+        .auth-footer {
+            margin-top: 30px;
+            color: #a3a89f;
+            font-size: 11px;
+            letter-spacing: 2px;
+            text-align: center;
+            text-transform: uppercase;
+        }
+
+        @keyframes rise {
+            from {
+                opacity: 0;
+                transform: translateY(22px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* ================= RESPONSIVE ================= */
+
+        @media (max-width: 960px) {
+            .auth-container {
+                grid-template-columns: 1fr;
+            }
+
+            .auth-visual {
+                min-height: 340px;
+                padding: 50px 30px;
+            }
+
+            .auth-benefits {
+                display: none;
+            }
+
+            .auth-visual p {
+                margin-bottom: 0;
+            }
+
+            .auth-form-section {
+                padding: 46px 24px 50px;
+            }
+        }
+
+        @media (max-width: 560px) {
+            .navbar {
+                padding: 14px 0;
+            }
+
+            .logo {
+                font-size: 22px;
+                letter-spacing: 2px;
+            }
+
+            .nav-actions {
+                gap: 14px;
+            }
+
+            .nav-text {
+                display: none;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            .verification-code-input {
+                font-size: 30px !important;
+                letter-spacing: 10px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+
+            *,
+            *::before,
+            *::after {
+                animation: none !important;
+                scroll-behavior: auto !important;
+                transition-duration: .01ms !important;
+            }
+        }
+    </style>
+</head>
+
+<body class="auth-page register-page">
+
+    <header class="site-header">
+        <nav class="container navbar">
+            <a href="index.html" class="logo" aria-label="TerraVoyage - Accueil">
+                <span class="logo-icon">✦</span>
+                <span>Terra<span class="logo-accent">Voyage</span></span>
+            </a>
+
+            <div class="nav-actions">
+                <span class="nav-text">Déjà membre ?</span>
+                <a href="login.html" class="btn btn-outline">Se connecter</a>
+            </div>
+        </nav>
+    </header>
+
+    <main class="auth-container">
+
+        <section class="auth-visual">
+            <div class="auth-visual-overlay"></div>
+
+            <div class="auth-visual-content">
+                <span class="eyebrow">Votre prochaine aventure commence ici</span>
+
+                <h1>Le monde vous attend.</h1>
+
+                <p>
+                    Découvrez de nouveaux horizons, préparez vos escapades
+                    et créez des souvenirs inoubliables avec TerraVoyage.
+                </p>
+
+                <div class="auth-benefits">
+                    <div class="auth-benefit">
+                        <span class="benefit-icon">✈</span>
+                        <span>Des destinations inspirantes</span>
+                    </div>
+
+                    <div class="auth-benefit">
+                        <span class="benefit-icon">♡</span>
+                        <span>Vos voyages au même endroit</span>
+                    </div>
+
+                    <div class="auth-benefit">
+                        <span class="benefit-icon">✦</span>
+                        <span>Une expérience personnalisée</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="auth-form-section">
+            <div class="auth-form-wrapper">
+
+                <a href="index.html" class="back-home">← Retour à l'accueil</a>
+
+                <div class="auth-heading">
+                    <span class="form-kicker">Bienvenue chez TerraVoyage</span>
+                    <h2>Créer un compte</h2>
+                    <p>Inscrivez-vous pour préparer votre prochain voyage.</p>
+                </div>
+
+                <form id="registerForm" class="auth-form">
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="firstName">Prénom</label>
+                            <input type="text" id="firstName" name="firstName" placeholder="Votre prénom"
+                                autocomplete="given-name" required minlength="2">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="lastName">Nom</label>
+                            <input type="text" id="lastName" name="lastName" placeholder="Votre nom"
+                                autocomplete="family-name" required minlength="2">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Adresse e-mail</label>
+                        <input type="email" id="email" name="email" placeholder="exemple@email.com" autocomplete="email"
+                            required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="phone">Téléphone <span class="optional">(facultatif)</span></label>
+                        <input type="tel" id="phone" name="phone" placeholder="+212 6XX XX XX XX" autocomplete="tel">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="password">Mot de passe</label>
+
+                        <div class="password-wrapper">
+                            <input type="password" id="password" name="password" placeholder="Au moins 8 caractères"
+                                autocomplete="new-password" minlength="8" required>
+
+                            <button type="button" class="toggle-password" data-target="password"
+                                aria-label="Afficher le mot de passe" aria-pressed="false">
+                                Afficher
+                            </button>
+                        </div>
+
+                        <small class="input-hint">
+                            Choisissez un mot de passe d'au moins 8 caractères.
+                        </small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="confirmPassword">Confirmer le mot de passe</label>
+
+                        <div class="password-wrapper">
+                            <input type="password" id="confirmPassword" name="confirmPassword"
+                                placeholder="Répétez votre mot de passe" autocomplete="new-password" minlength="8"
+                                required>
+
+                            <button type="button" class="toggle-password" data-target="confirmPassword"
+                                aria-label="Afficher la confirmation du mot de passe" aria-pressed="false">
+                                Afficher
+                            </button>
+                        </div>
+
+                        <small id="passwordMessage" class="form-message" aria-live="polite"></small>
+                    </div>
+
+                    <div class="form-check">
+                        <input type="checkbox" id="terms" name="terms" required>
+
+                        <label for="terms">
+                            J'accepte les conditions d'utilisation et la politique de confidentialité.
+                        </label>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary btn-full">
+                        Créer mon compte <span aria-hidden="true">→</span>
+                    </button>
+
+                    <p id="registerMessage" class="form-message" role="status" aria-live="polite"></p>
+
+                </form>
+
+
+                <section id="verificationSection" class="verification-section" hidden>
+
+                    <div class="verification-icon">✉</div>
+
+                    <span class="form-kicker">TerraVoyage · Sécurité</span>
+
+                    <h2>Vérifiez votre adresse e-mail</h2>
+
+                    <p class="verification-description">
+                        Nous avons envoyé un code de vérification à :
+                    </p>
+
+                    <strong id="verificationEmail" class="verification-email"></strong>
+
+                    <form id="verificationForm">
+
+                        <div class="form-group">
+                            <label for="verificationCode">Code de vérification</label>
+
+                            <input type="text" id="verificationCode" name="verificationCode"
+                                class="verification-code-input" placeholder="000000" inputmode="numeric" maxlength="6"
+                                pattern="[0-9]{6}" autocomplete="one-time-code" required>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary btn-full">
+                            Vérifier mon adresse e-mail →
+                        </button>
+
+                        <p id="verificationMessage" class="form-message" role="status" aria-live="polite"></p>
+
+                    </form>
+
+                    <button type="button" id="resendCode" class="btn btn-outline btn-full">
+                        Renvoyer le code
+                    </button>
+
+                </section>
+
+                <p class="auth-switch" id="authSwitch">
+                    Vous avez déjà un compte ?
+                    <a href="login.html">Connectez-vous</a>
+                </p>
+
+                <p class="auth-footer">
+                    © <span id="currentYear">2026</span> TerraVoyage · Tous droits réservés
+                </p>
+
+            </div>
+        </section>
+
+    </main>
+
+    <script>
+        (function () {
+            var year = document.getElementById("currentYear");
+            if (year) year.textContent = new Date().getFullYear();
+        })();
+    </script>
+    <script src="js/auth.js" defer></script>
+</body>
+
+</html>

@@ -1,0 +1,1063 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Réservez votre prochain voyage avec TerraVoyage.">
+  <title>Réservation | TerraVoyage</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Jost:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      /* Émeraude profond */
+      --ink: #06201a;
+      --emerald-deep: #0a2f27;
+      --emerald: #0f4a3c;
+      --emerald-soft: #1a6a57;
+
+      /* Or champagne */
+      --gold: #c8a96a;
+      --gold-light: #e8d6a8;
+      --gold-dark: #9c7d44;
+
+      /* Ivoire */
+      --ivory: #faf7f0;
+      --paper: #fffdf8;
+      --sand: #ece3d0;
+
+      --text: #1f2f2a;
+      --muted: #7d867f;
+      --border: #e6dcc7;
+
+      --serif: "Cormorant Garamond", "Playfair Display", Georgia, serif;
+      --sans: "Jost", "Segoe UI", Arial, sans-serif;
+
+      --shadow-lg: 0 40px 90px -30px rgba(6, 32, 26, .35);
+      --ease: cubic-bezier(.22, .61, .36, 1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: var(--sans);
+      font-weight: 400;
+      background:
+        radial-gradient(circle at 10% 0%, rgba(200, 169, 106, .08), transparent 35%),
+        var(--ivory);
+      color: var(--text);
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    ::selection {
+      background: var(--gold);
+      color: var(--ink);
+    }
+
+    /* ================= HEADER ================= */
+    header {
+      position: relative;
+      z-index: 5;
+      padding: 24px 8%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 24px;
+      flex-wrap: wrap;
+      background: var(--ink);
+      color: white;
+      border-bottom: 1px solid rgba(200, 169, 106, .25);
+    }
+
+    .logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      color: white;
+      font-family: var(--serif);
+      font-size: 29px;
+      font-weight: 500;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      text-decoration: none;
+    }
+
+    .logo::before {
+      content: "";
+      width: 9px;
+      height: 9px;
+      background: var(--gold);
+      transform: rotate(45deg);
+    }
+
+    header nav {
+      display: flex;
+      align-items: center;
+      gap: 38px;
+      flex-wrap: wrap;
+    }
+
+    header nav a {
+      position: relative;
+      padding: 6px 0;
+      color: #d9e3dd;
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 2.2px;
+      text-transform: uppercase;
+      text-decoration: none;
+      transition: color .3s var(--ease);
+    }
+
+    header nav a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 100%;
+      height: 1px;
+      background: var(--gold);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform .4s var(--ease);
+    }
+
+    header nav a:hover {
+      color: var(--gold-light);
+    }
+
+    header nav a:hover::after {
+      transform: scaleX(1);
+    }
+
+    /* ================= HERO ================= */
+    .hero {
+      position: relative;
+      overflow: hidden;
+      padding: 105px 20px 120px;
+      text-align: center;
+      color: white;
+      background:
+        radial-gradient(ellipse at 50% 120%, rgba(200, 169, 106, .22), transparent 55%),
+        radial-gradient(circle at 12% 15%, rgba(26, 106, 87, .55), transparent 40%),
+        linear-gradient(160deg, var(--ink) 0%, var(--emerald-deep) 55%, var(--emerald) 100%);
+    }
+
+    /* anneaux fins dorés */
+    .hero::before,
+    .hero::after {
+      content: "";
+      position: absolute;
+      border-radius: 50%;
+      border: 1px solid rgba(200, 169, 106, .18);
+      pointer-events: none;
+    }
+
+    .hero::before {
+      width: 520px;
+      height: 520px;
+      top: -330px;
+      right: -120px;
+    }
+
+    .hero::after {
+      width: 380px;
+      height: 380px;
+      bottom: -260px;
+      left: -100px;
+    }
+
+    .hero-eyebrow {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 26px;
+      color: var(--gold);
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 5px;
+      text-transform: uppercase;
+      animation: rise .9s var(--ease) both;
+    }
+
+    .hero-eyebrow::before,
+    .hero-eyebrow::after {
+      content: "";
+      width: 46px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold));
+    }
+
+    .hero-eyebrow::after {
+      transform: scaleX(-1);
+    }
+
+    .hero h1 {
+      position: relative;
+      margin-bottom: 20px;
+      font-family: var(--serif);
+      font-size: clamp(38px, 6vw, 68px);
+      font-weight: 400;
+      line-height: 1.08;
+      letter-spacing: -.5px;
+      animation: rise .9s .1s var(--ease) both;
+    }
+
+    .hero h1 em {
+      color: var(--gold-light);
+      font-style: italic;
+      font-weight: 400;
+    }
+
+    .hero p {
+      position: relative;
+      max-width: 560px;
+      margin: 0 auto;
+      color: #c9d8d0;
+      font-size: 16px;
+      font-weight: 300;
+      letter-spacing: .3px;
+      animation: rise .9s .2s var(--ease) both;
+    }
+
+    /* ================= MAIN ================= */
+    main {
+      position: relative;
+      z-index: 2;
+      width: min(1120px, 92%);
+      margin: -62px auto 90px;
+    }
+
+    .reservation-card {
+      display: grid;
+      grid-template-columns: .82fr 1.5fr;
+      overflow: hidden;
+      background: var(--paper);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      box-shadow: var(--shadow-lg);
+      animation: rise 1s .25s var(--ease) both;
+    }
+
+    /* ================= SIDE PANEL ================= */
+    .side-panel {
+      position: relative;
+      overflow: hidden;
+      padding: 64px 42px;
+      color: white;
+      background:
+        radial-gradient(circle at 100% 0%, rgba(200, 169, 106, .2), transparent 42%),
+        linear-gradient(170deg, var(--emerald-deep), var(--ink));
+    }
+
+    /* cadre doré intérieur */
+    .side-panel::before {
+      content: "";
+      position: absolute;
+      inset: 14px;
+      border: 1px solid rgba(200, 169, 106, .28);
+      pointer-events: none;
+    }
+
+    .side-panel::after {
+      content: "";
+      position: absolute;
+      right: -70px;
+      bottom: -70px;
+      width: 230px;
+      height: 230px;
+      border-radius: 50%;
+      border: 1px solid rgba(200, 169, 106, .2);
+      box-shadow: 0 0 0 28px rgba(200, 169, 106, .04);
+      pointer-events: none;
+    }
+
+    .side-panel>* {
+      position: relative;
+      z-index: 1;
+    }
+
+    .side-panel h2 {
+      margin-bottom: 20px;
+      font-family: var(--serif);
+      font-size: 36px;
+      font-weight: 400;
+      line-height: 1.2;
+    }
+
+    .side-panel h2::after {
+      content: "";
+      display: block;
+      width: 56px;
+      height: 1px;
+      margin-top: 22px;
+      background: var(--gold);
+    }
+
+    .side-panel p {
+      margin-bottom: 38px;
+      color: #c4d4cb;
+      font-size: 14px;
+      font-weight: 300;
+    }
+
+    .side-panel ul {
+      list-style: none;
+      counter-reset: step;
+    }
+
+    .side-panel li {
+      counter-increment: step;
+      display: flex;
+      align-items: baseline;
+      gap: 16px;
+      margin-bottom: 22px;
+      color: #e6eee9;
+      font-size: 14px;
+      font-weight: 300;
+      letter-spacing: .3px;
+    }
+
+    .side-panel li::before {
+      content: "0" counter(step);
+      min-width: 28px;
+      color: var(--gold);
+      font-family: var(--serif);
+      font-size: 22px;
+      font-style: italic;
+    }
+
+    /* ================= FORM ================= */
+    form {
+      padding: 58px 56px 52px;
+    }
+
+    .form-heading {
+      margin-bottom: 38px;
+      padding-bottom: 26px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .form-heading h2 {
+      margin-bottom: 8px;
+      color: var(--emerald-deep);
+      font-family: var(--serif);
+      font-size: 40px;
+      font-weight: 500;
+      line-height: 1.15;
+    }
+
+    .form-heading p {
+      color: var(--muted);
+      font-size: 13px;
+      letter-spacing: .3px;
+    }
+
+    .fields {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 28px 24px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      min-width: 0;
+    }
+
+    .field.full {
+      grid-column: 1 / -1;
+    }
+
+    label {
+      color: var(--emerald);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    input,
+    select,
+    textarea {
+      width: 100%;
+      min-height: 52px;
+      padding: 13px 16px;
+      border: 1px solid var(--border);
+      border-bottom: 1px solid #cdbf9f;
+      border-radius: 2px;
+      background: rgba(255, 255, 255, .7);
+      color: var(--text);
+      font: inherit;
+      font-size: 15px;
+      font-weight: 400;
+      transition: border-color .3s var(--ease), box-shadow .3s var(--ease), background .3s var(--ease);
+    }
+
+    input:hover,
+    select:hover,
+    textarea:hover {
+      border-color: var(--gold);
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      outline: none;
+      border-color: var(--gold-dark);
+      background: white;
+      box-shadow: 0 0 0 4px rgba(200, 169, 106, .18);
+    }
+
+    input::placeholder,
+    textarea::placeholder {
+      color: #aaa595;
+      font-weight: 300;
+    }
+
+    /* flèche personnalisée des listes déroulantes */
+    select {
+      appearance: none;
+      -webkit-appearance: none;
+      padding-right: 44px;
+      cursor: pointer;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%239c7d44' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 16px center;
+    }
+
+    input[type="date"] {
+      color-scheme: light;
+      cursor: pointer;
+    }
+
+    textarea {
+      min-height: 130px;
+      resize: vertical;
+    }
+
+    .hint {
+      color: var(--muted);
+      font-size: 11px;
+      letter-spacing: .3px;
+    }
+
+    /* ================= BOUTON ================= */
+    .submit-button {
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+      width: 100%;
+      margin-top: 38px;
+      padding: 19px 24px;
+      border: 1px solid var(--gold);
+      border-radius: 2px;
+      background: linear-gradient(135deg, var(--emerald-deep), var(--ink));
+      color: var(--gold-light);
+      font: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 3.5px;
+      text-transform: uppercase;
+      cursor: pointer;
+      box-shadow: 0 14px 30px -12px rgba(6, 32, 26, .55);
+      transition: color .4s var(--ease), transform .4s var(--ease), box-shadow .4s var(--ease);
+    }
+
+    /* remplissage doré au survol */
+    .submit-button::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background: linear-gradient(135deg, var(--gold-light), var(--gold));
+      transform: translateY(101%);
+      transition: transform .5s var(--ease);
+    }
+
+    .submit-button:hover:not(:disabled)::before {
+      transform: translateY(0);
+    }
+
+    .submit-button:hover:not(:disabled) {
+      color: var(--ink);
+      transform: translateY(-2px);
+      box-shadow: 0 20px 36px -14px rgba(156, 125, 68, .6);
+    }
+
+    .submit-button:focus-visible {
+      outline: 2px solid var(--gold);
+      outline-offset: 3px;
+    }
+
+    .submit-button:disabled {
+      opacity: .6;
+      cursor: not-allowed;
+    }
+
+    /* ================= MESSAGES ================= */
+    .form-message {
+      margin-top: 22px;
+      padding: 15px 18px;
+      border-left: 3px solid transparent;
+      border-radius: 2px;
+      font-size: 14px;
+    }
+
+    .form-message:empty {
+      display: none;
+    }
+
+    .form-message.error {
+      border-left-color: #b3342a;
+      background: #fcf1ee;
+      color: #8f241b;
+    }
+
+    .form-message.info {
+      border-left-color: var(--gold);
+      background: #f6f0df;
+      color: var(--emerald-deep);
+    }
+
+    .form-message a {
+      color: inherit;
+      font-weight: 600;
+    }
+
+    /* ================= LIEN RETOUR ================= */
+    .back-link {
+      display: inline-block;
+      margin-top: 30px;
+      padding-bottom: 3px;
+      border-bottom: 1px solid transparent;
+      color: var(--emerald);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 2.2px;
+      text-transform: uppercase;
+      text-decoration: none;
+      transition: color .3s var(--ease), border-color .3s var(--ease), letter-spacing .4s var(--ease);
+    }
+
+    .back-link:hover {
+      color: var(--gold-dark);
+      border-color: var(--gold);
+      letter-spacing: 2.8px;
+    }
+
+    /* ================= FOOTER ================= */
+    footer {
+      padding: 34px 20px;
+      background: var(--ink);
+      border-top: 1px solid rgba(200, 169, 106, .25);
+      color: #a9bab1;
+      font-size: 11px;
+      letter-spacing: 2.2px;
+      text-align: center;
+      text-transform: uppercase;
+    }
+
+    /* ================= ANIMATIONS ================= */
+    @keyframes rise {
+      from {
+        opacity: 0;
+        transform: translateY(22px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* ================= RESPONSIVE ================= */
+    @media (max-width: 900px) {
+      .reservation-card {
+        grid-template-columns: 1fr;
+      }
+
+      .side-panel {
+        padding: 46px 36px;
+      }
+
+      .side-panel ul {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 4px 24px;
+      }
+
+      form {
+        padding: 44px 36px;
+      }
+    }
+
+    @media (max-width: 600px) {
+      header {
+        padding: 20px 6%;
+        justify-content: center;
+      }
+
+      .logo {
+        font-size: 24px;
+        letter-spacing: 2.5px;
+      }
+
+      header nav {
+        gap: 22px;
+      }
+
+      header nav a {
+        font-size: 11px;
+        letter-spacing: 1.8px;
+      }
+
+      .hero {
+        padding: 70px 18px 95px;
+      }
+
+      .hero-eyebrow {
+        letter-spacing: 3.5px;
+      }
+
+      .hero-eyebrow::before,
+      .hero-eyebrow::after {
+        width: 26px;
+      }
+
+      main {
+        width: 94%;
+        margin-top: -48px;
+        margin-bottom: 55px;
+      }
+
+      .side-panel {
+        padding: 38px 26px;
+      }
+
+      .side-panel h2 {
+        font-size: 30px;
+      }
+
+      .side-panel ul {
+        grid-template-columns: 1fr;
+      }
+
+      form {
+        padding: 34px 22px;
+      }
+
+      .form-heading h2 {
+        font-size: 32px;
+      }
+
+      .fields {
+        grid-template-columns: 1fr;
+        gap: 24px;
+      }
+
+      .field.full {
+        grid-column: auto;
+      }
+
+      .submit-button {
+        letter-spacing: 2.5px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+
+      *,
+      *::before,
+      *::after {
+        animation: none !important;
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+      }
+    }
+  </style>
+
+</head>
+
+<body>
+  <header>
+    <a href="index.html" class="logo">TerraVoyage</a>
+
+    <nav aria-label="Navigation principale">
+      <a href="index.html">Accueil</a>
+      <a href="destination.html">Destinations</a>
+      <a href="login.html">Connexion</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <span class="hero-eyebrow">L'ART DU VOYAGE</span>
+
+    <h1>Préparez votre prochaine <em>aventure</em></h1>
+
+    <p>
+      Chaque voyage commence par une envie d'ailleurs.
+      Confiez-nous vos projets et imaginons ensemble votre prochaine escapade.
+    </p>
+  </section>
+
+  <main>
+    <div class="reservation-card">
+      <aside class="side-panel">
+        <h2>Votre voyage, à votre façon.</h2>
+        <p>Complétez le formulaire pour préparer votre demande de réservation.</p>
+
+        <ul>
+          <li>Choisissez votre destination.</li>
+          <li>Indiquez vos dates de séjour.</li>
+          <li>Précisez le nombre de voyageurs.</li>
+          <li>Ajoutez vos préférences.</li>
+        </ul>
+      </aside>
+
+      <form id="reservation-form" novalidate>
+        <div class="form-heading">
+          <h2>Demande de réservation</h2>
+          <p>Les champs marqués d'un * sont obligatoires.</p>
+        </div>
+
+        <div class="fields">
+          <div class="field full">
+            <label for="destination">Destination *</label>
+            <input type="text" id="destination" name="destination" placeholder="Ex. : France, Suisse, Japon" required
+              minlength="2" maxlength="100">
+          </div>
+
+          <div class="field">
+            <label for="departure">Date de départ *</label>
+            <input type="date" id="departure" name="departure" required>
+          </div>
+
+          <div class="field">
+            <label for="return-date">Date de retour *</label>
+            <input type="date" id="return-date" name="returnDate" required>
+          </div>
+
+          <div class="field full">
+            <label for="travelers">Nombre de voyageurs *</label>
+            <select id="travelers" name="travelers" required>
+              <option value="1">1 voyageur</option>
+              <option value="2" selected>2 voyageurs</option>
+              <option value="3">3 voyageurs</option>
+              <option value="4">4 voyageurs</option>
+              <option value="5">5 voyageurs</option>
+              <option value="6">6 voyageurs</option>
+              <option value="7">7 voyageurs</option>
+              <option value="8">8 voyageurs</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="budget">Budget par personne</label>
+            <select id="budget" name="budget">
+              <option value="">À préciser</option>
+              <option value="economique">Économique</option>
+              <option value="moyen">Moyen</option>
+              <option value="confort">Confort</option>
+              <option value="premium">Premium</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="full-name">Nom complet *</label>
+            <input type="text" id="full-name" name="fullName" placeholder="Votre nom" autocomplete="name" required
+              minlength="2" maxlength="100">
+          </div>
+
+          <div class="field full">
+            <label for="email">Adresse e-mail *</label>
+            <input type="email" id="email" name="email" placeholder="exemple@email.com" autocomplete="email" required
+              maxlength="254">
+          </div>
+
+          <div class="field full">
+            <label for="phone">Téléphone *</label>
+            <input type="tel" id="phone" name="phone" placeholder="+212 6XX XXX XXX" autocomplete="tel" required
+              maxlength="20">
+            <span class="hint">Entre 8 et 15 chiffres.</span>
+          </div>
+
+          <div class="field full">
+            <label for="notes">Informations complémentaires</label>
+            <textarea id="notes" name="notes" placeholder="Vos préférences, questions ou demandes particulières..."
+              maxlength="1000"></textarea>
+            <span class="hint">Facultatif — 1000 caractères maximum.</span>
+          </div>
+        </div>
+
+        <button type="submit" class="submit-button">
+          Envoyer ma demande
+        </button>
+
+        <div id="form-message" class="form-message" role="status" aria-live="polite"></div>
+
+        <a href="destination.html" class="back-link">
+          ← Retour aux destinations
+        </a>
+      </form>
+    </div>
+  </main>
+
+  <footer>
+    &copy; <span id="year"></span> TerraVoyage — Explorez le monde autrement.
+  </footer>
+
+
+  <script>
+    const form = document.getElementById("reservation-form");
+    const destinationInput = document.getElementById("destination");
+    const departureInput = document.getElementById("departure");
+    const returnInput = document.getElementById("return-date");
+    const message = document.getElementById("form-message");
+    const button = form.querySelector(".submit-button");
+
+    // Mêmes limites que le backend (reservations.js)
+    const TIMEZONE = "Africa/Casablanca";
+    const MAX_YEARS_AHEAD = 2;
+
+    // Pré-remplissage depuis l'URL (?destination=...), limité à 100 caractères
+    const params = new URLSearchParams(window.location.search);
+    const selectedDestination = (params.get("destination") || "")
+      .trim()
+      .slice(0, 100);
+
+    if (selectedDestination) {
+      destinationInput.value = selectedDestination;
+    }
+
+    // En local : backend sur le port 5000 ; en production : même domaine
+    const isLocal = ["", "localhost", "127.0.0.1"].includes(
+      window.location.hostname
+    );
+    const API_URL = isLocal
+      ? "http://localhost:5000/api/reservations"
+      : "/api/reservations";
+
+    function getStoredToken() {
+      return (
+        localStorage.getItem("terraToken") ||
+        sessionStorage.getItem("terraToken")
+      );
+    }
+
+    // Date du jour dans le fuseau du Maroc (comme le backend)
+    function getTodayString() {
+      return new Intl.DateTimeFormat("en-CA", {
+        timeZone: TIMEZONE,
+        year: "numeric",
+        month: "2-digit",
+        day: "2-digit"
+      }).format(new Date());
+    }
+
+    function addDays(dateString, days) {
+      const date = new Date(`${dateString}T00:00:00Z`);
+      date.setUTCDate(date.getUTCDate() + days);
+      return date.toISOString().slice(0, 10);
+    }
+
+    function addYears(dateString, years) {
+      const date = new Date(`${dateString}T00:00:00Z`);
+      date.setUTCFullYear(date.getUTCFullYear() + years);
+      return date.toISOString().slice(0, 10);
+    }
+
+    function showMessage(type, text) {
+      message.className = `form-message ${type}`;
+      message.textContent = text;
+    }
+
+    function clearMessage() {
+      message.className = "form-message";
+      message.textContent = "";
+    }
+
+    const today = getTodayString();
+    const maxDate = addYears(today, MAX_YEARS_AHEAD);
+
+    function resetDateLimits() {
+      departureInput.min = today;
+      departureInput.max = maxDate;
+      returnInput.min = addDays(today, 1);
+      returnInput.max = maxDate;
+    }
+
+    resetDateLimits();
+
+    departureInput.addEventListener("change", () => {
+      const departure = departureInput.value;
+
+      returnInput.min = departure ? addDays(departure, 1) : addDays(today, 1);
+
+      if (returnInput.value && departure && returnInput.value <= departure) {
+        returnInput.value = "";
+      }
+    });
+
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    // Vérifications équivalentes à celles du backend
+    function validateForm(reservation) {
+      if (!form.checkValidity()) {
+        form.reportValidity();
+        return false;
+      }
+
+      if (reservation.fullName.length < 2 || reservation.destination.length < 2) {
+        showMessage("error", "Le nom et la destination sont trop courts.");
+        return false;
+      }
+
+      if (!/^\+?[0-9\s().-]{6,20}$/.test(reservation.phone)) {
+        showMessage("error", "Veuillez saisir un numéro de téléphone valide.");
+        return false;
+      }
+
+      const digits = reservation.phone.replace(/\D/g, "");
+
+      if (digits.length < 8 || digits.length > 15) {
+        showMessage(
+          "error",
+          "Le numéro de téléphone doit contenir entre 8 et 15 chiffres."
+        );
+        return false;
+      }
+
+      if (reservation.departure < today) {
+        showMessage("error", "La date de départ ne peut pas être dans le passé.");
+        return false;
+      }
+
+      if (reservation.departure > maxDate || reservation.returnDate > maxDate) {
+        showMessage(
+          "error",
+          `Les dates ne peuvent pas dépasser ${MAX_YEARS_AHEAD} ans.`
+        );
+        return false;
+      }
+
+      if (reservation.returnDate <= reservation.departure) {
+        showMessage(
+          "error",
+          "La date de retour doit être postérieure à la date de départ."
+        );
+        return false;
+      }
+
+      return true;
+    }
+
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      clearMessage();
+
+      const data = new FormData(form);
+
+      const reservation = {
+        destination: String(data.get("destination") || "").trim(),
+        departure: String(data.get("departure") || ""),
+        returnDate: String(data.get("returnDate") || ""),
+        travelers: Number(data.get("travelers")),
+        budget: String(data.get("budget") || ""),
+        fullName: String(data.get("fullName") || "").trim(),
+        email: String(data.get("email") || "").trim(),
+        phone: String(data.get("phone") || "").trim(),
+        notes: String(data.get("notes") || "").trim()
+      };
+
+      if (!validateForm(reservation)) return;
+
+      const token = getStoredToken();
+
+      if (!token) {
+        showMessage(
+          "error",
+          "Veuillez vous connecter pour envoyer une demande de réservation."
+        );
+        return;
+      }
+
+      const originalText = button.textContent;
+      button.disabled = true;
+      button.textContent = "Enregistrement en cours...";
+
+      try {
+        const response = await fetch(API_URL, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Authorization: `Bearer ${token}`
+          },
+          body: JSON.stringify(reservation)
+        });
+
+        // Le serveur peut répondre sans JSON (erreur proxy, etc.)
+        const result = await response.json().catch(() => ({}));
+
+        if (response.status === 401) {
+          throw new Error(
+            "Votre session a expiré. Veuillez vous reconnecter."
+          );
+        }
+
+        if (response.status === 429) {
+          throw new Error(
+            result.message ||
+            "Trop de demandes. Réessayez dans quelques minutes."
+          );
+        }
+
+        if (!response.ok || !result.success) {
+          throw new Error(
+            result.message || "Erreur lors de l'enregistrement."
+          );
+        }
+
+        showMessage(
+          "info",
+          `Réservation enregistrée ! Référence : ${result.reservation.id}`
+        );
+
+        form.reset();
+
+        destinationInput.value = selectedDestination;
+        resetDateLimits();
+
+      } catch (error) {
+        console.error("Erreur de réservation :", error);
+
+        showMessage(
+          "error",
+          error.message === "Failed to fetch"
+            ? "Serveur inaccessible. Vérifiez votre connexion ou que le backend fonctionne."
+            : error.message
+        );
+
+      } finally {
+        button.disabled = false;
+        button.textContent = originalText;
+      }
+    });
+  </script>
+</body>
+
+</html>

@@ -1,0 +1,1518 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TerraVoyage | Explorez le monde</title>
+  <meta name="description"
+    content="TerraVoyage - Découvrez des destinations exceptionnelles et planifiez votre prochain voyage.">
+
+  <script>document.documentElement.classList.add("js");</script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500;600&display=swap"
+    rel="stylesheet">
+
+  <style>
+    :root {
+      --ink: #06201a;
+      --emerald-deep: #0a2f27;
+      --emerald: #0f4a3c;
+      --emerald-soft: #1a6a57;
+
+      --gold: #c8a96a;
+      --gold-light: #e8d6a8;
+      --gold-dark: #9c7d44;
+
+      --ivory: #faf7f0;
+      --paper: #fffdf8;
+
+      --text: #1f2f2a;
+      --muted: #7d867f;
+      --border: #e6dcc7;
+
+      --serif: "Cormorant Garamond", "Playfair Display", Georgia, serif;
+      --sans: "Jost", "Segoe UI", Arial, sans-serif;
+
+      --shadow-lg: 0 40px 90px -30px rgba(6, 32, 26, .4);
+      --shadow-md: 0 22px 50px -26px rgba(6, 32, 26, .4);
+      --ease: cubic-bezier(.22, .61, .36, 1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 90px;
+    }
+
+    body {
+      font-family: var(--sans);
+      background: var(--ivory);
+      color: var(--text);
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    ::selection {
+      background: var(--gold);
+      color: var(--ink);
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    button {
+      font: inherit;
+      cursor: pointer;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--gold);
+      outline-offset: 3px;
+    }
+
+    .container {
+      width: min(1200px, 90%);
+      margin: 0 auto;
+    }
+
+    /* ================= HEADER ================= */
+
+    .navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 50;
+      transition: background .4s var(--ease), box-shadow .4s var(--ease), padding .4s var(--ease);
+      padding: 26px 0;
+    }
+
+    .navbar.scrolled {
+      padding: 14px 0;
+      background: rgba(6, 32, 26, .94);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      box-shadow: 0 1px 0 rgba(200, 169, 106, .25);
+    }
+
+    .navbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      color: white;
+      font-family: var(--serif);
+      font-size: 28px;
+      font-weight: 500;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      text-decoration: none;
+    }
+
+    .logo::before {
+      content: "";
+      width: 9px;
+      height: 9px;
+      background: var(--gold);
+      transform: rotate(45deg);
+    }
+
+    .logo span {
+      color: var(--gold-light);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      gap: 38px;
+    }
+
+    .nav-link {
+      position: relative;
+      padding: 6px 0;
+      color: #d9e3dd;
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 2.2px;
+      text-transform: uppercase;
+      text-decoration: none;
+      transition: color .3s var(--ease);
+    }
+
+    .nav-link::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 100%;
+      height: 1px;
+      background: var(--gold);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform .4s var(--ease);
+    }
+
+    .nav-link:hover,
+    .nav-link.active {
+      color: var(--gold-light);
+    }
+
+    .nav-link:hover::after,
+    .nav-link.active::after {
+      transform: scaleX(1);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .login-link,
+    .register-link {
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 11px 20px;
+      border: 1px solid var(--gold);
+      background: transparent;
+      color: var(--gold-light);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 2.2px;
+      text-transform: uppercase;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: color .4s var(--ease), border-color .4s var(--ease);
+    }
+
+    .login-link {
+      border-color: transparent;
+      color: #d9e3dd;
+    }
+
+    .login-link:hover {
+      color: var(--gold-light);
+    }
+
+    .register-link::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background: linear-gradient(135deg, var(--gold-light), var(--gold));
+      transform: translateY(101%);
+      transition: transform .5s var(--ease);
+    }
+
+    .register-link:hover {
+      color: var(--ink);
+    }
+
+    .register-link:hover::before {
+      transform: translateY(0);
+    }
+
+    .burger {
+      display: none;
+      width: 44px;
+      height: 44px;
+      border: 1px solid rgba(200, 169, 106, .5);
+      background: transparent;
+      color: var(--gold-light);
+      font-size: 20px;
+    }
+
+    /* ================= HERO ================= */
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      min-height: 100vh;
+      padding: 150px 0 190px;
+      color: white;
+      background:
+        radial-gradient(ellipse at 70% 110%, rgba(200, 169, 106, .28), transparent 55%),
+        radial-gradient(circle at 12% 18%, rgba(26, 106, 87, .6), transparent 42%),
+        linear-gradient(160deg, var(--ink) 0%, var(--emerald-deep) 55%, var(--emerald) 100%);
+      background-size: cover;
+      background-position: center;
+    }
+
+    .hero::before,
+    .hero::after {
+      content: "";
+      position: absolute;
+      border-radius: 50%;
+      border: 1px solid rgba(200, 169, 106, .18);
+      pointer-events: none;
+    }
+
+    .hero::before {
+      width: 720px;
+      height: 720px;
+      top: -360px;
+      right: -160px;
+    }
+
+    .hero::after {
+      width: 480px;
+      height: 480px;
+      bottom: -260px;
+      left: -140px;
+      box-shadow: 0 0 0 40px rgba(200, 169, 106, .04);
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 880px;
+      text-align: center;
+    }
+
+    .hero-subtitle {
+      display: inline-flex;
+      align-items: center;
+      gap: 18px;
+      margin-bottom: 28px;
+      color: var(--gold);
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 5px;
+      text-transform: uppercase;
+      animation: rise .9s var(--ease) both;
+    }
+
+    .hero-subtitle::before,
+    .hero-subtitle::after {
+      content: "";
+      width: 46px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold));
+    }
+
+    .hero-subtitle::after {
+      transform: scaleX(-1);
+    }
+
+    .hero h1 {
+      margin-bottom: 26px;
+      font-family: var(--serif);
+      font-size: clamp(46px, 8vw, 96px);
+      font-weight: 400;
+      line-height: 1.02;
+      letter-spacing: -1px;
+      animation: rise .9s .1s var(--ease) both;
+    }
+
+    .hero h1 span {
+      display: block;
+      color: var(--gold-light);
+      font-style: italic;
+    }
+
+    .hero-description {
+      max-width: 600px;
+      margin: 0 auto 40px;
+      color: #c9d8d0;
+      font-size: 17px;
+      font-weight: 300;
+      letter-spacing: .3px;
+      animation: rise .9s .2s var(--ease) both;
+    }
+
+    .hero-actions {
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      animation: rise .9s .3s var(--ease) both;
+    }
+
+    .btn {
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      padding: 18px 36px;
+      border: 1px solid var(--gold);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      text-decoration: none;
+      transition: color .4s var(--ease), transform .4s var(--ease), box-shadow .4s var(--ease);
+    }
+
+    .btn::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      transform: translateY(101%);
+      transition: transform .5s var(--ease);
+    }
+
+    .btn:hover {
+      transform: translateY(-3px);
+    }
+
+    .btn:hover::before {
+      transform: translateY(0);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--gold-light), var(--gold));
+      color: var(--ink);
+      box-shadow: 0 18px 36px -16px rgba(200, 169, 106, .7);
+    }
+
+    .btn-primary::before {
+      background: var(--ink);
+    }
+
+    .btn-primary:hover {
+      color: var(--gold-light);
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--gold-light);
+    }
+
+    .btn-ghost::before {
+      background: rgba(200, 169, 106, .18);
+    }
+
+    .btn-light {
+      border-color: var(--ink);
+      background: var(--ink);
+      color: var(--gold-light);
+    }
+
+    .btn-light::before {
+      background: linear-gradient(135deg, var(--gold-light), var(--gold));
+    }
+
+    .btn-light:hover {
+      color: var(--ink);
+    }
+
+    .hero-stats {
+      position: absolute;
+      left: 50%;
+      bottom: 46px;
+      z-index: 3;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      width: min(820px, 90%);
+      transform: translateX(-50%);
+      border: 1px solid rgba(200, 169, 106, .35);
+      background: rgba(6, 32, 26, .5);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      animation: rise 1s .5s var(--ease) both;
+    }
+
+    .hero-stat {
+      padding: 22px 16px;
+      text-align: center;
+    }
+
+    .hero-stat+.hero-stat {
+      border-left: 1px solid rgba(200, 169, 106, .25);
+    }
+
+    .hero-stat strong {
+      display: block;
+      color: var(--gold-light);
+      font-family: var(--serif);
+      font-size: 42px;
+      font-weight: 500;
+      line-height: 1;
+    }
+
+    .hero-stat span {
+      color: #b9cac1;
+      font-size: 11px;
+      letter-spacing: 2.4px;
+      text-transform: uppercase;
+    }
+
+    /* ================= SECTIONS ================= */
+
+    section {
+      position: relative;
+    }
+
+    .section-header {
+      max-width: 640px;
+      margin: 0 auto 60px;
+      text-align: center;
+    }
+
+    .section-subtitle {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 14px;
+      color: var(--gold-dark);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 5px;
+      text-transform: uppercase;
+    }
+
+    .section-subtitle::before {
+      content: "";
+      width: 30px;
+      height: 1px;
+      background: var(--gold);
+    }
+
+    .section-header h2,
+    .about-content h2,
+    .cta-content h2 {
+      margin-bottom: 16px;
+      color: var(--emerald-deep);
+      font-family: var(--serif);
+      font-size: clamp(38px, 5vw, 60px);
+      font-weight: 500;
+      line-height: 1.08;
+    }
+
+    .section-header p:not(.section-subtitle) {
+      color: var(--muted);
+      font-size: 16px;
+      font-weight: 300;
+    }
+
+    /* ================= DESTINATIONS ================= */
+
+    .destinations-section {
+      padding: 120px 0 110px;
+    }
+
+    .destination-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+    }
+
+    .destination-card {
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      border: 1px solid var(--border);
+      background: var(--paper);
+      transition: transform .5s var(--ease), box-shadow .5s var(--ease), border-color .5s var(--ease);
+    }
+
+    .destination-card:hover {
+      transform: translateY(-10px);
+      border-color: var(--gold);
+      box-shadow: var(--shadow-md);
+    }
+
+    .destination-image {
+      position: relative;
+      height: 320px;
+      overflow: hidden;
+      background: linear-gradient(150deg, var(--emerald), var(--ink));
+    }
+
+    .destination-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 1.2s var(--ease);
+    }
+
+    .destination-image::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, transparent 50%, rgba(6, 32, 26, .55));
+      pointer-events: none;
+    }
+
+    .destination-card:hover .destination-image img {
+      transform: scale(1.08);
+    }
+
+    .destination-content {
+      display: flex;
+      flex: 1;
+      flex-direction: column;
+      padding: 30px 30px 32px;
+    }
+
+    .destination-location {
+      margin-bottom: 8px;
+      color: var(--gold-dark);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+    }
+
+    .destination-content h3 {
+      margin-bottom: 12px;
+      color: var(--emerald-deep);
+      font-family: var(--serif);
+      font-size: 38px;
+      font-weight: 500;
+      line-height: 1.05;
+    }
+
+    .destination-content p {
+      margin-bottom: 24px;
+      color: #5d6e67;
+      font-size: 15px;
+      font-weight: 300;
+    }
+
+    .destination-link {
+      align-self: flex-start;
+      margin-top: auto;
+      padding-bottom: 4px;
+      border-bottom: 1px solid var(--gold);
+      color: var(--emerald);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 2.4px;
+      text-transform: uppercase;
+      text-decoration: none;
+      transition: color .3s var(--ease), letter-spacing .4s var(--ease);
+    }
+
+    .destination-link:hover {
+      color: var(--gold-dark);
+      letter-spacing: 3.2px;
+    }
+
+    .section-footer {
+      margin-top: 56px;
+      text-align: center;
+    }
+
+    /* ================= ATOUTS ================= */
+
+    .features-section {
+      padding: 110px 0;
+      color: white;
+      background:
+        radial-gradient(circle at 100% 0%, rgba(200, 169, 106, .16), transparent 40%),
+        linear-gradient(170deg, var(--emerald-deep), var(--ink));
+    }
+
+    .features-section .section-subtitle {
+      color: var(--gold);
+    }
+
+    .features-section .section-header h2 {
+      color: white;
+    }
+
+    .features-section .section-header p:not(.section-subtitle) {
+      color: #b9cac1;
+    }
+
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 22px;
+    }
+
+    .feature-card {
+      position: relative;
+      padding: 38px 28px 34px;
+      border: 1px solid rgba(200, 169, 106, .25);
+      background: rgba(255, 255, 255, .03);
+      transition: transform .5s var(--ease), border-color .5s var(--ease), background .5s var(--ease);
+    }
+
+    .feature-card:hover {
+      transform: translateY(-6px);
+      border-color: var(--gold);
+      background: rgba(200, 169, 106, .07);
+    }
+
+    .feature-number {
+      display: block;
+      margin-bottom: 18px;
+      color: var(--gold);
+      font-family: var(--serif);
+      font-size: 44px;
+      font-style: italic;
+      line-height: 1;
+    }
+
+    .feature-card h3 {
+      margin-bottom: 10px;
+      font-family: var(--serif);
+      font-size: 28px;
+      font-weight: 500;
+      line-height: 1.15;
+    }
+
+    .feature-card p {
+      color: #b9cac1;
+      font-size: 14px;
+      font-weight: 300;
+    }
+
+    /* ================= ÉTAPES ================= */
+
+    .steps-section {
+      padding: 120px 0 110px;
+    }
+
+    .steps-grid {
+      position: relative;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 40px;
+    }
+
+    .steps-grid::before {
+      content: "";
+      position: absolute;
+      top: 34px;
+      left: 16%;
+      right: 16%;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    }
+
+    .step {
+      position: relative;
+      text-align: center;
+    }
+
+    .step-badge {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      place-items: center;
+      width: 68px;
+      height: 68px;
+      margin: 0 auto 22px;
+      border: 1px solid var(--gold);
+      border-radius: 50%;
+      background: var(--ivory);
+      box-shadow: 0 0 0 10px var(--ivory);
+      color: var(--gold-dark);
+      font-family: var(--serif);
+      font-size: 30px;
+      font-style: italic;
+    }
+
+    .step h3 {
+      margin-bottom: 8px;
+      color: var(--emerald-deep);
+      font-family: var(--serif);
+      font-size: 30px;
+      font-weight: 500;
+    }
+
+    .step p {
+      max-width: 300px;
+      margin: 0 auto;
+      color: var(--muted);
+      font-size: 14px;
+      font-weight: 300;
+    }
+
+    /* ================= À PROPOS ================= */
+
+    .about-section {
+      padding: 110px 0 130px;
+      background: linear-gradient(180deg, var(--ivory), #f3ecdc);
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      gap: 90px;
+    }
+
+    .about-content p:not(.section-subtitle) {
+      margin-bottom: 18px;
+      color: #5d6e67;
+      font-size: 16px;
+      font-weight: 300;
+      line-height: 1.9;
+    }
+
+    .about-content .btn {
+      margin-top: 18px;
+    }
+
+    .about-image {
+      position: relative;
+      height: 520px;
+    }
+
+    .about-image::before {
+      content: "";
+      position: absolute;
+      right: -22px;
+      bottom: -22px;
+      width: 70%;
+      height: 70%;
+      border: 1px solid var(--gold);
+      pointer-events: none;
+    }
+
+    .about-image img {
+      position: absolute;
+      object-fit: cover;
+      border: 6px solid var(--paper);
+      box-shadow: var(--shadow-lg);
+      background: linear-gradient(150deg, var(--emerald), var(--ink));
+    }
+
+    .about-image img:first-child {
+      top: 0;
+      left: 0;
+      width: 68%;
+      height: 76%;
+    }
+
+    .about-image img:last-child {
+      right: 0;
+      bottom: 0;
+      width: 56%;
+      height: 54%;
+    }
+
+    /* ================= CTA ================= */
+
+    .cta-section {
+      overflow: hidden;
+      padding: 110px 0;
+      text-align: center;
+      background:
+        radial-gradient(ellipse at 50% 130%, rgba(255, 255, 255, .35), transparent 55%),
+        linear-gradient(135deg, var(--gold-light), var(--gold) 60%, #b8975a);
+    }
+
+    .cta-section::before {
+      content: "";
+      position: absolute;
+      top: -240px;
+      left: 50%;
+      width: 560px;
+      height: 560px;
+      border: 1px solid rgba(6, 32, 26, .15);
+      border-radius: 50%;
+      transform: translateX(-50%);
+      pointer-events: none;
+    }
+
+    .cta-content {
+      position: relative;
+    }
+
+    .cta-content h2 {
+      color: var(--ink);
+    }
+
+    .cta-content p {
+      max-width: 520px;
+      margin: 0 auto 34px;
+      color: rgba(6, 32, 26, .78);
+      font-size: 17px;
+      font-weight: 400;
+    }
+
+    /* ================= FOOTER ================= */
+
+    .footer {
+      padding: 90px 0 0;
+      background: var(--ink);
+      color: #a9bab1;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.6fr 1fr 1fr 1.2fr;
+      gap: 50px;
+      padding-bottom: 70px;
+    }
+
+    .footer-logo {
+      margin-bottom: 18px;
+      font-size: 26px;
+    }
+
+    .footer-column p {
+      margin-bottom: 8px;
+      font-size: 14px;
+      font-weight: 300;
+    }
+
+    .footer-column h3 {
+      margin-bottom: 20px;
+      color: var(--gold);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+    }
+
+    .footer-column>a:not(.logo) {
+      display: block;
+      width: fit-content;
+      margin-bottom: 10px;
+      color: #a9bab1;
+      font-size: 14px;
+      font-weight: 300;
+      text-decoration: none;
+      transition: color .3s var(--ease), transform .3s var(--ease);
+    }
+
+    .footer-column>a:not(.logo):hover {
+      color: var(--gold-light);
+      transform: translateX(5px);
+    }
+
+    .footer-column button.footer-btn {
+      display: block;
+      margin-bottom: 10px;
+      padding: 0;
+      border: 0;
+      background: none;
+      color: #a9bab1;
+      font-size: 14px;
+      font-weight: 300;
+      transition: color .3s var(--ease), transform .3s var(--ease);
+    }
+
+    .footer-column button.footer-btn:hover {
+      color: var(--gold-light);
+      transform: translateX(5px);
+    }
+
+    .footer-bottom {
+      padding: 26px 0;
+      border-top: 1px solid rgba(200, 169, 106, .2);
+      font-size: 11px;
+      letter-spacing: 2.2px;
+      text-align: center;
+      text-transform: uppercase;
+    }
+
+    /* ================= ANIMATIONS ================= */
+
+    @keyframes rise {
+      from {
+        opacity: 0;
+        transform: translateY(24px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .js .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity .9s var(--ease), transform .9s var(--ease);
+    }
+
+    .js .reveal.in {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .js .reveal.d1 {
+      transition-delay: .1s;
+    }
+
+    .js .reveal.d2 {
+      transition-delay: .2s;
+    }
+
+    .js .reveal.d3 {
+      transition-delay: .3s;
+    }
+
+    /* ================= RESPONSIVE ================= */
+
+    @media (max-width: 1100px) {
+      .feature-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .footer-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (max-width: 960px) {
+      .burger {
+        display: grid;
+        place-items: center;
+      }
+
+      .nav,
+      .nav-actions {
+        position: absolute;
+        left: 0;
+        right: 0;
+        display: none;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 6px;
+        padding: 0 5%;
+        background: rgba(6, 32, 26, .98);
+      }
+
+      .nav {
+        top: 100%;
+        padding-top: 18px;
+        padding-bottom: 6px;
+      }
+
+      .nav-actions {
+        top: calc(100% + 188px);
+        padding-bottom: 24px;
+        border-bottom: 1px solid rgba(200, 169, 106, .3);
+      }
+
+      .navbar.menu-open .nav,
+      .navbar.menu-open .nav-actions {
+        display: flex;
+      }
+
+      .navbar.menu-open {
+        background: rgba(6, 32, 26, .98);
+      }
+
+      .nav-link {
+        padding: 14px 0;
+        border-bottom: 1px solid rgba(255, 255, 255, .06);
+      }
+
+      .login-link,
+      .register-link {
+        padding: 14px 20px;
+      }
+
+      .destination-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .about-grid {
+        grid-template-columns: 1fr;
+        gap: 60px;
+      }
+
+      .about-image {
+        height: 440px;
+      }
+    }
+
+    @media (max-width: 700px) {
+      .hero {
+        padding: 130px 0 220px;
+      }
+
+      .hero-stats {
+        bottom: 28px;
+      }
+
+      .hero-stat {
+        padding: 16px 6px;
+      }
+
+      .hero-stat strong {
+        font-size: 32px;
+      }
+
+      .hero-stat span {
+        font-size: 9px;
+        letter-spacing: 1.4px;
+      }
+
+      .destinations-section,
+      .features-section,
+      .steps-section,
+      .about-section,
+      .cta-section {
+        padding-top: 80px;
+        padding-bottom: 80px;
+      }
+
+      .destination-grid,
+      .feature-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .steps-grid {
+        grid-template-columns: 1fr;
+        gap: 46px;
+      }
+
+      .steps-grid::before {
+        display: none;
+      }
+
+      .about-image {
+        height: 360px;
+      }
+
+      .footer-grid {
+        grid-template-columns: 1fr;
+        gap: 36px;
+      }
+
+      .btn {
+        padding: 16px 28px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+
+      *,
+      *::before,
+      *::after {
+        animation: none !important;
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+      }
+
+      .js .reveal {
+        opacity: 1;
+        transform: none;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header class="navbar" id="navbar">
+    <div class="container navbar-inner">
+      <a href="index.html" class="logo">
+        Terra<span>Voyage</span>
+      </a>
+
+      <nav class="nav" id="nav" aria-label="Navigation principale">
+        <a href="index.html" class="nav-link active">Accueil</a>
+        <a href="destination.html" class="nav-link">Destinations</a>
+        <a href="index.html#about" class="nav-link">À propos</a>
+        <a href="index.html#contact" class="nav-link">Contact</a>
+      </nav>
+
+      <div class="nav-actions" id="nav-actions">
+        <!-- Visiteur -->
+        <a href="login.html" class="login-link" data-auth="guest">Se connecter</a>
+        <a href="register.html" class="register-link" data-auth="guest">Créer un compte</a>
+
+        <!-- Utilisateur connecté -->
+        <a href="dashboard.html" class="register-link" data-auth="user" hidden>Mon espace</a>
+        <a href="admin.html" class="register-link" data-auth="admin" hidden>Administration</a>
+        <button type="button" class="login-link" data-logout data-auth="user" hidden>Déconnexion</button>
+      </div>
+
+      <button type="button" class="burger" id="burger" aria-label="Ouvrir le menu" aria-controls="nav"
+        aria-expanded="false">☰</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero">
+      <div class="container hero-content">
+        <p class="hero-subtitle">Votre prochaine aventure commence ici</p>
+        <h1>
+          Explorez le monde,
+          <span>créez vos souvenirs.</span>
+        </h1>
+        <p class="hero-description">
+          Découvrez des destinations exceptionnelles, trouvez votre prochaine aventure
+          et réservez votre voyage en quelques clics.
+        </p>
+        <div class="hero-actions">
+          <a href="destination.html" class="btn btn-primary">Découvrir les destinations</a>
+          <a href="#about" class="btn btn-ghost">En savoir plus</a>
+        </div>
+      </div>
+
+      <div class="hero-stats" aria-label="TerraVoyage en chiffres">
+        <div class="hero-stat"><strong>38</strong><span>Destinations</span></div>
+        <div class="hero-stat"><strong>4</strong><span>Régions du monde</span></div>
+        <div class="hero-stat"><strong>6</strong><span>Types de voyages</span></div>
+      </div>
+    </section>
+
+    <!-- DESTINATIONS -->
+    <section class="destinations-section" id="destinations">
+      <div class="container">
+        <div class="section-header reveal">
+          <p class="section-subtitle">Destinations</p>
+          <h2>Découvrez nos destinations</h2>
+          <p>Des endroits soigneusement sélectionnés pour rendre votre voyage inoubliable.</p>
+        </div>
+
+        <div class="destination-grid">
+          <article class="destination-card reveal">
+            <div class="destination-image">
+              <img src="images/Maroc2.jpg" alt="Paysage du Maroc" loading="lazy">
+            </div>
+            <div class="destination-content">
+              <span class="destination-location">🇲🇦 Maroc</span>
+              <h3>Marrakech</h3>
+              <p>
+                Découvrez les souks, les palais, les jardins et l'atmosphère unique de la ville rouge.
+              </p>
+              <a href="destination.html" class="destination-link">Découvrir →</a>
+            </div>
+          </article>
+
+          <article class="destination-card reveal d1">
+            <div class="destination-image">
+              <img src="images/Paris.jpg" alt="Paris" loading="lazy">
+            </div>
+            <div class="destination-content">
+              <span class="destination-location">🇫🇷 France</span>
+              <h3>Paris</h3>
+              <p>
+                Explorez la ville lumière, ses monuments emblématiques et son patrimoine culturel.
+              </p>
+              <a href="destination.html" class="destination-link">Découvrir →</a>
+            </div>
+          </article>
+
+          <article class="destination-card reveal d2">
+            <div class="destination-image">
+              <img src="images/istunbul.jpg" alt="Istanbul" loading="lazy">
+            </div>
+            <div class="destination-content">
+              <span class="destination-location">🇹🇷 Turquie</span>
+              <h3>Istanbul</h3>
+              <p>
+                Une ville fascinante entre l'Europe et l'Asie, riche en histoire et en culture.
+              </p>
+              <a href="destination.html" class="destination-link">Découvrir →</a>
+            </div>
+          </article>
+        </div>
+
+        <div class="section-footer reveal">
+          <a href="destination.html" class="btn btn-light">Voir toutes les destinations</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ATOUTS -->
+    <section class="features-section">
+      <div class="container">
+        <div class="section-header reveal">
+          <p class="section-subtitle">Pourquoi TerraVoyage</p>
+          <h2>Une expérience complète</h2>
+          <p>Tout ce dont vous avez besoin pour préparer votre voyage, au même endroit.</p>
+        </div>
+
+        <div class="feature-grid">
+          <article class="feature-card reveal">
+            <span class="feature-number">01</span>
+            <h3>Destinations choisies</h3>
+            <p>Filtrez par type de voyage, budget et région pour trouver ce qui vous ressemble.</p>
+          </article>
+          <article class="feature-card reveal d1">
+            <span class="feature-number">02</span>
+            <h3>Réservation simple</h3>
+            <p>Envoyez votre demande en quelques instants, directement depuis le site.</p>
+          </article>
+          <article class="feature-card reveal d2">
+            <span class="feature-number">03</span>
+            <h3>Avis des voyageurs</h3>
+            <p>Consultez les expériences de la communauté et partagez la vôtre.</p>
+          </article>
+          <article class="feature-card reveal d3">
+            <span class="feature-number">04</span>
+            <h3>Votre espace</h3>
+            <p>Suivez vos réservations et retrouvez vos destinations favorites.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ÉTAPES -->
+    <section class="steps-section">
+      <div class="container">
+        <div class="section-header reveal">
+          <p class="section-subtitle">Comment ça marche</p>
+          <h2>Trois étapes, un voyage</h2>
+        </div>
+
+        <div class="steps-grid">
+          <div class="step reveal">
+            <div class="step-badge">1</div>
+            <h3>Explorez</h3>
+            <p>Parcourez les destinations et ajoutez vos coups de cœur à vos favoris.</p>
+          </div>
+          <div class="step reveal d1">
+            <div class="step-badge">2</div>
+            <h3>Réservez</h3>
+            <p>Choisissez vos dates, le nombre de voyageurs et votre budget.</p>
+          </div>
+          <div class="step reveal d2">
+            <div class="step-badge">3</div>
+            <h3>Suivez</h3>
+            <p>Retrouvez l'état de votre demande dans votre espace personnel.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- À PROPOS -->
+    <section id="about" class="about-section">
+      <div class="container about-grid">
+        <div class="about-content reveal">
+          <p class="section-subtitle">À propos</p>
+          <h2>Voyagez autrement avec TerraVoyage</h2>
+          <p>
+            TerraVoyage est une plateforme moderne conçue pour simplifier l'organisation de vos voyages.
+          </p>
+          <p>
+            Explorez des destinations, consultez les informations importantes, réservez votre séjour
+            et partagez votre expérience avec notre communauté.
+          </p>
+          <a href="destination.html" class="btn btn-primary">Explorer maintenant</a>
+        </div>
+
+        <div class="about-image reveal d1">
+          <img src="images/Maroc2.jpg" alt="Voyage et découverte" loading="lazy">
+          <img src="images/Paris.jpg" alt="Découverte de nouvelles cultures" loading="lazy">
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta-section">
+      <div class="container cta-content reveal">
+        <h2>Prêt pour votre prochaine aventure ?</h2>
+        <p>Découvrez nos destinations et commencez à préparer votre prochain voyage.</p>
+        <a href="destination.html" class="btn btn-light">Réserver mon voyage</a>
+      </div>
+    </section>
+  </main>
+
+  <footer id="contact" class="footer">
+    <div class="container footer-grid">
+      <div class="footer-column">
+        <a href="index.html" class="logo footer-logo">
+          Terra<span>Voyage</span>
+        </a>
+        <p>
+          Explorez le monde, découvrez de nouvelles cultures et créez des souvenirs inoubliables.
+        </p>
+      </div>
+
+      <div class="footer-column">
+        <h3>Navigation</h3>
+        <a href="index.html">Accueil</a>
+        <a href="destination.html">Destinations</a>
+        <a href="#about">À propos</a>
+      </div>
+
+      <div class="footer-column">
+        <h3>Mon compte</h3>
+        <a href="login.html" data-auth="guest">Se connecter</a>
+        <a href="register.html" data-auth="guest">Créer un compte</a>
+        <a href="dashboard.html" data-auth="user" hidden>Mon espace</a>
+        <a href="admin.html" data-auth="admin" hidden>Administration</a>
+        <button type="button" class="footer-btn" data-logout data-auth="user" hidden>Déconnexion</button>
+      </div>
+
+      <div class="footer-column">
+        <h3>Contact</h3>
+        <p>📧 terra1voyage1@gmail.com</p>
+        <p>📍 Maroc</p>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="container">
+        <p>© <span id="year">2026</span> TerraVoyage. Tous droits réservés.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (() => {
+      "use strict";
+
+      const $ = (selector, root = document) => root.querySelector(selector);
+      const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
+
+      const isLocal = ["", "localhost", "127.0.0.1"].includes(location.hostname);
+      const API_ORIGIN =
+        location.hostname === "localhost" ||
+          location.hostname === "127.0.0.1"
+          ? "http://localhost:5000"
+          : "http://192.168.11.109:5000";
+
+      /* ---------- Année du pied de page ---------- */
+      $("#year").textContent = new Date().getFullYear();
+
+      /* ---------- Barre de navigation ---------- */
+      const navbar = $("#navbar");
+      const burger = $("#burger");
+
+      function onScroll() {
+        navbar.classList.toggle("scrolled", window.scrollY > 40);
+      }
+
+      onScroll();
+      window.addEventListener("scroll", onScroll, { passive: true });
+
+      function setMenu(open) {
+        navbar.classList.toggle("menu-open", open);
+        burger.setAttribute("aria-expanded", String(open));
+        burger.textContent = open ? "✕" : "☰";
+      }
+
+      burger.addEventListener("click", () =>
+        setMenu(!navbar.classList.contains("menu-open"))
+      );
+
+      $$(".nav-link, .nav-actions a").forEach(link =>
+        link.addEventListener("click", () => setMenu(false))
+      );
+
+      document.addEventListener("keydown", event => {
+        if (event.key === "Escape") setMenu(false);
+      });
+
+      /* ---------- Apparition au défilement ---------- */
+      const revealItems = $$(".reveal");
+
+      if ("IntersectionObserver" in window) {
+        const observer = new IntersectionObserver((entries, obs) => {
+          entries.forEach(entry => {
+            if (!entry.isIntersecting) return;
+            entry.target.classList.add("in");
+            obs.unobserve(entry.target);
+          });
+        }, { threshold: 0.15 });
+
+        revealItems.forEach(item => observer.observe(item));
+      } else {
+        revealItems.forEach(item => item.classList.add("in"));
+      }
+
+      /* ---------- Navigation selon la connexion ---------- */
+      function getToken() {
+        return (
+          localStorage.getItem("terraToken") ||
+          sessionStorage.getItem("terraToken")
+        );
+      }
+
+      function clearTokens() {
+        localStorage.removeItem("terraToken");
+        sessionStorage.removeItem("terraToken");
+      }
+
+      function showAuthState(role) {
+        // role : "guest", "user" ou "admin"
+        $$("[data-auth]").forEach(element => {
+          const type = element.dataset.auth;
+
+          const visible =
+            role === "guest" ? type === "guest"
+              : role === "admin" ? type === "admin" || type === "user"
+                : type === "user";
+
+          element.hidden = !visible;
+        });
+
+        // Un administrateur n'a pas besoin du lien « Mon espace » en plus de « Administration »
+        if (role === "admin") {
+          $$('a[data-auth="user"]').forEach(link => { link.hidden = true; });
+        }
+      }
+
+      $$("[data-logout]").forEach(button =>
+        button.addEventListener("click", () => {
+          clearTokens();
+          showAuthState("guest");
+          setMenu(false);
+        })
+      );
+
+      (async function initAuth() {
+        const token = getToken();
+
+        if (!token) return;
+
+        try {
+          const response = await fetch(`${API_ORIGIN}/api/auth/me`, {
+            headers: { Authorization: `Bearer ${token}` }
+          });
+
+          // Session expirée : on nettoie le token
+          if (response.status === 401) {
+            clearTokens();
+            return;
+          }
+
+          if (!response.ok) return;
+
+          const result = await response.json();
+
+          if (!result.success || !result.user) return;
+
+          showAuthState(result.user.role === "admin" ? "admin" : "user");
+        } catch {
+          // Serveur injoignable : on garde l'affichage « visiteur »
+        }
+      })();
+    })();
+  </script>
+  <script src="js/main.js" defer></script>
+</body>
+
+</html>
